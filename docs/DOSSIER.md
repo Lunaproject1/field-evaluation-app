@@ -159,3 +159,6 @@ PR11 merged5ddabadaba89944f5f522fa8f02a67c221eea38f; implementaçãoc2b3dcc9886f
 
 ## v38.66 — TUG-74 — 29-11-2026
 Base ab05d9d (SHA completo ab05d9d31d5116a65382036a8d5094b40ecbeaa4), v38.65. Campo readonly BMI/IMC no New Record, após altura; atualiza com o mesmo cálculo do preview (peso/altura válidos, uma casa decimal), — sem medidas. Edição/limpeza usam updatePreview existente. Sem campo derivado persistido, sync/scoring/Shooting intactos. Um cenário Chromium focado PASS: visibilidade, readonly, reatividade, valores ausentes, editar e limpar; sem pageerror. Publicação para teste autorizada; aceitação/Android pendentes, não SAFE integral. Bug log: falta de IMC no formulário corrigida; nenhum novo bug encontrado no cenário executado.
+
+
+Publicação v38.66 confirmada: PR12, merge ecefc375dac7fc623e225d2a0538e1e3b9da865f, implementação b035ac2463e0384446b64fd40e6d7c5137f407c3. Index/SW HTTP200 SHA256 iguais aos bytes testados; um teste focado PASS. Aceitação/Android pendentes; não SAFE integral. URL https://lunaproject1.github.io/field-evaluation-app/ .
