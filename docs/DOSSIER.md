@@ -155,3 +155,7 @@ Dois cenários sintéticos Chromium PASS (atualização/concorrência/legacy/err
 
 ### Publicação v38.65 confirmada — 29-11-2026
 PR11 merged5ddabadaba89944f5f522fa8f02a67c221eea38f; implementaçãoc2b3dcc9886fb5cc4a2717412db2c3df1864d0ac. Index/SW HTTP200 e SHA256 iguais aos bytes testados. Dois cenários focados Chromium PASS, sem revisão ou reload no fluxo testado. 9/9 blobs verificados. SOP2.5/SAFE2.4 refletidos e read-back Linear confirmado. Aceitação/Google real/Android físico pendentes; smoke adicional live NOT RUN conforme limite de testes; não SAFE integral. Nenhum dado real acedido. URL https://lunaproject1.github.io/field-evaluation-app/ .
+
+
+## v38.66 — TUG-74 — 29-11-2026
+Base ab05d9d (SHA completo ab05d9d31d5116a65382036a8d5094b40ecbeaa4), v38.65. Campo readonly BMI/IMC no New Record, após altura; atualiza com o mesmo cálculo do preview (peso/altura válidos, uma casa decimal), — sem medidas. Edição/limpeza usam updatePreview existente. Sem campo derivado persistido, sync/scoring/Shooting intactos. Um cenário Chromium focado PASS: visibilidade, readonly, reatividade, valores ausentes, editar e limpar; sem pageerror. Publicação para teste autorizada; aceitação/Android pendentes, não SAFE integral. Bug log: falta de IMC no formulário corrigida; nenhum novo bug encontrado no cenário executado.
