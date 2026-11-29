@@ -144,3 +144,7 @@ PR #9, merge67e17a86fe24b1844bd23b13f08418ab43749a11, implementaçãoe6238e7355a
 
 ## 29-11-2026 — v38.64 / TUG-72 — Google simples
 Baseline60e888983598761b977f874590e4722ad3dd634c. Ligar Google inicia sync; estado Google ligado independente de diferenças. Backup/Recuperar/Versões guardadas passam para Opções, sem pré-requisitos. Histórico exclusivamente legacy cujo último conteúdo coincide exatamente com o local é reconhecido automaticamente, preservando todas as linhas remotas e todos os heads para edições futuras. Nenhuma escolha automática entre valores divergentes; ausências/eliminação e conflitos reais continuam protegidos e indicados como diferenças pendentes. Outros registos sincronizam. Não se afirma sincronização completa quando existem diferenças. Sem restauração dos dois registos apagados ou acesso a dados reais. Dois cenários sintéticos focados PASS; Android/Google real/aceitação pendentes. Não SAFE integral. Publicação de teste autorizada.
+
+
+### Publicação v38.64 confirmada
+PR10 merged628348478c3aaffaa39816df37fa0faf555f1fe2, implementação807d4d019c02464e453b195643d8c55b20964afd. Index/SW HTTP200 e SHA256 iguais aos bytes testados. Dois cenários locais focados PASS. Conforme pedido, não foram repetidas as suites completas; smoke adicional do browser live NOT RUN. Aceitação/Android/Google real pendentes; não SAFE integral. URL https://lunaproject1.github.io/field-evaluation-app/ . Nenhum dado real alterado.
