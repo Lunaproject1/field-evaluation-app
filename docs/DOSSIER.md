@@ -136,3 +136,7 @@ PR #8, merge 9aeafffc79576254c61b206379d9db2df2e56428; implementação601d82f2e5
 
 ## Publicação v38.63 confirmada — 29-11-2026
 PR #9, merge67e17a86fe24b1844bd23b13f08418ab43749a11, implementaçãoe6238e7355a6f4ff9898b844781da202a4a76890. Index/SW HTTP200 com SHA256 igual aos bytes testados. Smoke Chromium na URL final: total parcial com um exercício, estadoPENDING e BMI80kg/180cm=24.7 reativo; zero pageerror. 76 testes locais PASS. v38.62 aceite pelo proprietário; aceitação v38.63 e Android físico/Google live pendentes, sem SAFE integral.
+
+
+## 29-11-2026 — v38.64 / TUG-72 — Google simples
+Baseline60e888983598761b977f874590e4722ad3dd634c. Ligar Google inicia sync; estado Google ligado independente de diferenças. Backup/Recuperar/Versões guardadas passam para Opções, sem pré-requisitos. Histórico exclusivamente legacy cujo último conteúdo coincide exatamente com o local é reconhecido automaticamente, preservando todas as linhas remotas e todos os heads para edições futuras. Nenhuma escolha automática entre valores divergentes; ausências/eliminação e conflitos reais continuam protegidos e indicados como diferenças pendentes. Outros registos sincronizam. Não se afirma sincronização completa quando existem diferenças. Sem restauração dos dois registos apagados ou acesso a dados reais. Dois cenários sintéticos focados PASS; Android/Google real/aceitação pendentes. Não SAFE integral. Publicação de teste autorizada.
