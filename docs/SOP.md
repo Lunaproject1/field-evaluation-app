@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.4
-**Atualizado em 29-11-2026: totais parciais e IMC (TUG-70/TUG-71).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v2.5
+**Atualizado em 29-11-2026: sincronização automática autorizada (TUG-73).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -36,6 +36,12 @@
 6. **Entrega:** PR ou build de teste para revisão, com changelog, versão e resultados; publicação segundo a autorização permanente e exceções da secção 2.3. Confirmar read-back do artefacto publicado e cache offline.
 7. **Aceitação:** registar feedback e evidência de validação do utilizador; distinguir implementado, tecnicamente testado, validado pelo utilizador e SAFE.
 8. **Continuidade:** atualizar Linear (issue, bug log, roadmap e checkpoint) e os documentos GitHub pertinentes após cada alteração.
+
+## 3A. Sincronização automática autorizada (v38.65)
+- A última escrita confirmada na ordem append de Google Sheets por registo é a válida; divergências são resolvidas automaticamente, sem ecrã de revisão. Pending local ainda não enviado cria nova escrita; dispositivo sem alterações recebe a mais recente. Retries de operações confirmadas não podem voltar a substituir uma linha posterior.
+- Preservar snapshot inicial, arquivo de migração e cópias automáticas antes da reconciliação. Não apagar histórico remoto. Continuar a validar dados e confirmar append por read-back; falhas mantêm pending e apresentam erro.
+- Delete explícito propaga tombstone. Uma cópia antiga não informada não ressuscita uma eliminação. Ausências protegidas pela versão anterior mantêm-se na migração; não inferir eliminação global a partir de dispositivo vazio nem recuperar automaticamente essas ausências.
+- Receber dados atualiza as coleções/listas de cada módulo sem reinicializar formulários. Backup/Recuperar são opcionais. Política solicitada expressamente pelo proprietário em 29-11-2026 substitui revisão conservadora TUG-66/TUG-72; essas normas antigas permanecem apenas históricas.
 
 ## 4. Normas de dados e avaliação
 - Distinguir conclusão do registo de classificação: quatro resultados registados (zero incluído) ou isenções explícitas fecham o registo. Com isenções: Complete (Exempt) / EXEMPT. Campos realmente vazios continuam pendentes; manualIncomplete é respeitado. Não converter isenções em PASS, ranking ou média de quatro exercícios. Preservar os valores/notas existentes ao marcar uma isenção.
