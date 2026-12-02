@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.5
-**Atualizado em 29-11-2026: sincronização automática autorizada (TUG-73).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v2.6
+**Atualizado em 02-12-2026: arranque offline fiável (TUG-75).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -42,6 +42,12 @@
 - Preservar snapshot inicial, arquivo de migração e cópias automáticas antes da reconciliação. Não apagar histórico remoto. Continuar a validar dados e confirmar append por read-back; falhas mantêm pending e apresentam erro.
 - Delete explícito propaga tombstone. Uma cópia antiga não informada não ressuscita uma eliminação. Ausências protegidas pela versão anterior mantêm-se na migração; não inferir eliminação global a partir de dispositivo vazio nem recuperar automaticamente essas ausências.
 - Receber dados atualiza as coleções/listas de cada módulo sem reinicializar formulários. Backup/Recuperar são opcionais. Política solicitada expressamente pelo proprietário em 29-11-2026 substitui revisão conservadora TUG-66/TUG-72; essas normas antigas permanecem apenas históricas.
+
+## 3B. Arranque offline
+- Registar o service worker antes de aguardar window.load ou serviços externos. Fontes e Google são opcionais ao arranque; nenhuma chamada externa pode impedir a aplicação local.
+- Offline pronto apenas após confirmar shell da versão atual em cache e worker ativado a controlar a página. A primeira preparação exige abrir o endereço web com internet no mesmo navegador/perfil; não afirmar que uma primeira visita sem cache pode funcionar offline.
+- Shell obrigatório validado e completo antes da ativação; ícone/manifest opcionais não bloqueiam a disponibilidade do HTML inline. Fallback de navegação limitado à pasta da app, sem servir HTML como JS/JSON e sem cache de Google/Sheets.
+- Testar preparação com externos pendentes, reabertura por root/index/query, escrita/reload offline, atualização sobre SW anterior e reinício do browser com o mesmo perfil; não apagar localStorage, bases ou caches de outras apps.
 
 ## 4. Normas de dados e avaliação
 - Distinguir conclusão do registo de classificação: quatro resultados registados (zero incluído) ou isenções explícitas fecham o registo. Com isenções: Complete (Exempt) / EXEMPT. Campos realmente vazios continuam pendentes; manualIncomplete é respeitado. Não converter isenções em PASS, ranking ou média de quatro exercícios. Preservar os valores/notas existentes ao marcar uma isenção.

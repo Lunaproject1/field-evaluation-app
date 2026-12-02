@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.4
+# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.5
 **Nova checklist do projeto, 23-11-2026.** Substitui a checklist antiga eliminada. Cada item deve ser marcado **PASS / FAIL / NOT RUN / N/A** com evidência e justificação. Uma release só é **SAFE** se os gates aplicáveis passarem; testes não realizados não podem ser declarados aprovados.
 
 ## A. Fonte e âmbito
@@ -42,7 +42,7 @@
 ## F. Regressão e PWA
 - [ ] Physical: registo, pesquisa, edição, relatórios, exportações e navegação.
 - [ ] Shooting: smoke test sem alterações inesperadas.
-- [ ] Offline: primeira instalação online, reinício sem rede, navegação, registos e recuperação.
+- [ ] Offline: preparação inicial sem depender de serviços externos, indicador de shell pronto/controlador ativo, root/index/query sem rede, navegação, guardar/editar/reload, atualização de SW anterior e reinício real do browser com mesmo perfil offline; caches/dados de outras apps preservados.
 - [ ] Atualização da PWA não serve HTML/JS antigo devido a cache incoerente.
 - [ ] Testar Android/PWA e desktop; anotar browser, versão e dispositivo.
 - [ ] Sem regressões de acessibilidade básica (teclado, foco, labels, contraste, scroll).
