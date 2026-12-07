@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.6
-**Atualizado em 02-12-2026: arranque offline fiável (TUG-75).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v2.7
+**Atualizado em 07-12-2026: indicador offline derivado da versão (TUG-77).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -45,6 +45,7 @@
 
 ## 3B. Arranque offline
 - Registar o service worker antes de aguardar window.load ou serviços externos. Fontes e Google são opcionais ao arranque; nenhuma chamada externa pode impedir a aplicação local.
+- Derivar o nome de cache esperado pelo indicador offline de APP_VERSION; não duplicar versão fixa no cliente. Atualizar a versão/cache/título esperado no service worker em cada release.
 - Offline pronto apenas após confirmar shell da versão atual em cache e worker ativado a controlar a página. A primeira preparação exige abrir o endereço web com internet no mesmo navegador/perfil; não afirmar que uma primeira visita sem cache pode funcionar offline.
 - Shell obrigatório validado e completo antes da ativação; ícone/manifest opcionais não bloqueiam a disponibilidade do HTML inline. Fallback de navegação limitado à pasta da app, sem servir HTML como JS/JSON e sem cache de Google/Sheets.
 - Testar preparação com externos pendentes, reabertura por root/index/query, escrita/reload offline, atualização sobre SW anterior e reinício do browser com o mesmo perfil; não apagar localStorage, bases ou caches de outras apps.
