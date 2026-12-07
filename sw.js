@@ -1,4 +1,4 @@
-const CACHE='field-eval-v38-68';
+const CACHE='field-eval-v38-69';
 const BASE=new URL('./',self.location.href);
 const SHELL=new URL('index.html',BASE).href;
 const OPTIONAL=['manifest.webmanifest','icon.svg'].map(path=>new URL(path,BASE).href);
@@ -7,10 +7,10 @@ async function requestOnline(request,timeout=3000){
  try{return await fetch(request,{signal:controller.signal,cache:'no-store'})}finally{clearTimeout(timer)}
 }
 async function isCurrentShell(response){
- return response.ok&&/text\/html/i.test(response.headers.get('content-type')||'')&&(await response.clone().text()).includes('<title>Field Evaluation App v38.68</title>');
+ return response.ok&&/text\/html/i.test(response.headers.get('content-type')||'')&&(await response.clone().text()).includes('<title>Field Evaluation App v38.69</title>');
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- const response=await requestOnline(SHELL+'?offline-version=v38.68',8000);
+ const response=await requestOnline(SHELL+'?offline-version=v38.69',8000);
  if(!await isCurrentShell(response))throw Error('Offline shell unavailable');
  const cache=await caches.open(CACHE);
  await cache.put(SHELL,response.clone());await cache.put(BASE.href,response);
