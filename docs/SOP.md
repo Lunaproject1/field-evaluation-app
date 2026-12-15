@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.8
+# FIELD EVALUATION APP — SOP OFICIAL v2.9
 **Atualizado em 15-12-2026: planos de treino por identidade/data/avaliação (TUG-86).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
@@ -79,3 +79,6 @@
 - [LUNA — Estado Atual](https://linear.app/tuga1989/document/luna-estado-atual-e-protocolo-de-continuidade-a99f81650a09)
 - [LUNA — Dossier Técnico Oficial](https://linear.app/tuga1989/document/luna-dossier-tecnico-oficial-2713d1eb291d)
 - [TUG-16](https://linear.app/tuga1989/issue/TUG-16/luna-training-roadmap-de-desenvolvimento) · [TUG-27](https://linear.app/tuga1989/issue/TUG-27/luna-full-system-audit-v10-auditoria-integral-nao-destrutiva)
+
+## 3D. Navegação responsiva
+- Nunca ocultar a navegação lateral sem botão Menu acessível. Considerar largura efetiva, zoom e rotação; preservar os nós/handlers existentes e a barra superior numa linha. Verificar timers, Progresso Individual/planos e Notes offline, teclado/foco e desbloqueio do conteúdo ao fechar/rodar. Não alterar dados para corrigir layout.

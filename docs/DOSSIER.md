@@ -224,3 +224,7 @@ Dois cenários Chromium PASS: criar/rever/histórico/validar datas e links/conte
 
 ### Publicação v38.72 confirmada — 15-12-2026
 PR18, mergeac78e72f3a505495b5038812f6a38ce3be45665e, implementaçãoc00b22f7a2959ea5655bd1b5a07116997d6a592a. Index/SW HTTP200 SHA256 iguais aos bytes testados. Dois cenários Chromium PASS; 8/8 blobs GitHub verificados, SOP2.8/SAFE2.6 read-back Linear confirmado. Sem dados reais. Aceitação Android/Google real pendentes, não SAFE integral. Smoke adicional live NOT RUN para respeitar dois cenários focados. URL https://lunaproject1.github.io/field-evaluation-app/ .
+
+## v38.73 — TUG-87 — 15-12-2026
+Corrigida regra antiga max-width900 que escondia sidebar sem alternativa. Sidebar fixa quando largura efetiva >=740; botão Menu e painel deslizante abaixo, considerando zoom/rotação. Mesmos atalhos/handlers; barra superior de58px numa linha; fechar/Escape/exterior/foco/teclado e scroll restaurados. Timers, Progresso Individual/planos e Notes acessíveis offline. Sem alteração de dados, scoring, sync ou módulos.
+Baseline e23872e30916a07aa7b2a3bdf4dd841412baea30 v38.72. Dois cenários Chromium PASS (tests/sidebar-v38-73.cjs); QA_v38_73.md com checklist revista. Android físico/aceitação pendentes; TESTED, não SAFE integral. Publicação de teste autorizada. Rollback: baseline38.72 sem migração, mas perde correção de navegação. Bug confirmado corrigido; nenhum novo bug observado nos cenários.
