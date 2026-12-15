@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.7
-**Atualizado em 07-12-2026: indicador offline derivado da versão (TUG-77).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v2.8
+**Atualizado em 15-12-2026: planos de treino por identidade/data/avaliação (TUG-86).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -49,6 +49,13 @@
 - Offline pronto apenas após confirmar shell da versão atual em cache e worker ativado a controlar a página. A primeira preparação exige abrir o endereço web com internet no mesmo navegador/perfil; não afirmar que uma primeira visita sem cache pode funcionar offline.
 - Shell obrigatório validado e completo antes da ativação; ícone/manifest opcionais não bloqueiam a disponibilidade do HTML inline. Fallback de navegação limitado à pasta da app, sem servir HTML como JS/JSON e sem cache de Google/Sheets.
 - Testar preparação com externos pendentes, reabertura por root/index/query, escrita/reload offline, atualização sobre SW anterior e reinício do browser com o mesmo perfil; não apagar localStorage, bases ou caches de outras apps.
+
+## 3C. Planos de treino
+- Planos são notas estruturadas subtype training_plan com metadados reportData/schema1, incluídas no sync/backup existente de Notes. Preservar todos os metadados na normalização, importação e recuperação; não introduzir armazenamento separado ou anexos binários sem nova especificação.
+- Associar pessoa pela identidade existente do Progresso Individual ou ID Registry e avaliação pelo ID, guardando data/sessão de referência. Nunca associar automaticamente apenas por callsign. Apagar avaliação não apaga/recria o plano; manter referência legível.
+- Revise plan cria uma nova nota/ID com supersedesId, sem sobrescrever o original. Arquivar é reversível. Plano em vigor exige datas aplicáveis e não estar arquivado/superado; sem data final significa um dia. Estado planeado nunca prova execução do treino.
+- Conteúdo principal fica local/offline. Link original é complementar e online; aceitar apenas http/https sem credenciais. Escapar conteúdo ao renderizar. Planos não devem adquirir quick-edit/checklist genéricos que contornem o histórico de revisões.
+- Guardar não pode limpar o rascunho em erro nem sobrescrever outras notas. Refresh de sync mantém editor com alterações não guardadas. Testar isolamento por identidade, histórico, datas, avaliação associada e round-trip de backup/sync/offline.
 
 ## 4. Normas de dados e avaliação
 - Distinguir conclusão do registo de classificação: quatro resultados registados (zero incluído) ou isenções explícitas fecham o registo. Com isenções: Complete (Exempt) / EXEMPT. Campos realmente vazios continuam pendentes; manualIncomplete é respeitado. Não converter isenções em PASS, ranking ou média de quatro exercícios. Preservar os valores/notas existentes ao marcar uma isenção.
