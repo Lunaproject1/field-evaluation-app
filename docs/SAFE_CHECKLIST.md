@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.8
+# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.9
 **Nova checklist do projeto, 23-11-2026.** Substitui a checklist antiga eliminada. Cada item deve ser marcado **PASS / FAIL / NOT RUN / N/A** com evidência e justificação. Uma release só é **SAFE** se os gates aplicáveis passarem; testes não realizados não podem ser declarados aprovados.
 
 ## A. Fonte e âmbito
@@ -22,6 +22,8 @@
 - [ ] Testar backup e recuperação antes de alterações de schema.
 - [ ] Reinício/reload preserva dados e preferências; sem perda silenciosa.
 - [ ] Sync, se aplicável, verifica última escrita confirmada automática por ID, dispositivo sem alterações recebe latest, pending local envia nova escrita, concorrência sem revisão, retries idempotentes, falhas/read-back, edição durante fetch, tombstones e ausências protegidas na migração, sem tocar em dados operacionais.
+
+- [ ] Quota de recovery: reproduzir localStorage cheio, migrar/confirmar cópias antes de remover só chaves automáticas, rotação10, preservar initial/migration/pending/registos/assets/outras apps; falha IDB não perde original nem declara sync; backups incluem/recuperam cópias.
 
 ## D. Regras de avaliação
 - [ ] Combat PASS >=330 total e >=60 por exercício; abaixo de qualquer mínimo = NOT PASS.

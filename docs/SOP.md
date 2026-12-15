@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v3.0
-**Atualizado em 15-12-2026: imagens de planos offline/backup/sync (TUG-89).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v3.1
+**Atualizado em 15-12-2026: quota e arquivo de cópias automáticas de sync (TUG-92).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -39,7 +39,7 @@
 
 ## 3A. Sincronização automática autorizada (v38.65)
 - A última escrita confirmada na ordem append de Google Sheets por registo é a válida; divergências são resolvidas automaticamente, sem ecrã de revisão. Pending local ainda não enviado cria nova escrita; dispositivo sem alterações recebe a mais recente. Retries de operações confirmadas não podem voltar a substituir uma linha posterior.
-- Preservar snapshot inicial, arquivo de migração e cópias automáticas antes da reconciliação. Não apagar histórico remoto. Continuar a validar dados e confirmar append por read-back; falhas mantêm pending e apresentam erro.
+- Preservar snapshot inicial, arquivo de migração e cópias automáticas antes da reconciliação. Cópias automáticas rotativas usam IndexedDB fieldapp.syncRecovery.v1 (até10); migrar apenas chaves fieldapp.sync.v3.recovery.automatic.* e remover cada original localStorage só após commit/read-back byte-equivalente. Não remover registos/pending/snapshot inicial/migração/chaves outras apps. Snapshot novo inclui dados/meta e último head remoto por registo, sem duplicar todo o append log; preservar histórico remoto. Guardar/confirmar antes de reconciliar, falha não autoriza sync. Export/import completo e de sync inclui syncRecovery; importar antes de alterar dados e não duplicar binários/cópias grandes no journal localStorage. Manter cópia recém-criada na rotação mesmo se relógio recuar. Não apagar histórico remoto. Continuar a validar dados e confirmar append por read-back; falhas mantêm pending e apresentam erro.
 - Delete explícito propaga tombstone. Uma cópia antiga não informada não ressuscita uma eliminação. Ausências protegidas pela versão anterior mantêm-se na migração; não inferir eliminação global a partir de dispositivo vazio nem recuperar automaticamente essas ausências.
 - Receber dados atualiza as coleções/listas de cada módulo sem reinicializar formulários. Backup/Recuperar são opcionais. Política solicitada expressamente pelo proprietário em 29-11-2026 substitui revisão conservadora TUG-66/TUG-72; essas normas antigas permanecem apenas históricas.
 
