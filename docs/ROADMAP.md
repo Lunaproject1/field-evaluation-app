@@ -240,3 +240,7 @@ PR19 merge179c71faae1169d89f65fb34eb7ce4aaa53f4f0d; implementação80f698e32ff6b
 ## v38.74 — TUG-88 — 15-12-2026
 Sidebar: Menu alterna esconder/mostrar em ecrã largo, botão Esconder barra no painel, preferência local fieldapp.ui.sidebarHidden; ecrã estreito mantém drawer acessível. Timers em dropdown nativo, contagem continua recolhida e atalho reabre. Best Score mostra nomes empatados da mesma seleção elegível já usada (todas sessões), atualizados pelo render após alterações/sync; textContent seguro. Sem alterações a scoring/dados/sync/relatórios/Shooting.
 Base fe8ab830239fd97c53460c623e55a358adba372a v38.73, menu confirmado pelo utilizador. Dois cenários focados em tests/space-timers-best-v38-74.cjs; QA_v38_74.md. Publicação de teste autorizada; Android físico/aceitação pendentes, não SAFE integral. Rollback38.73 sem migração (preferência nova é opcional). Nenhum novo bug observado nos cenários.
+
+
+### Publicação v38.74 confirmada — 15-12-2026
+PR20 merge 5d059d2c75ec8e1d0f58177b41206cd487ca8eb9; implementação 6a8da841e617662ee6b8c4bd2390e461bc4aeb2e. Index/SW HTTP200/SHA256 iguais aos bytes testados. Dois cenários focados Chromium158 PASS,6/6 blobs confirmados. Sem novos bugs observados, registos reais não acedidos. Android físico/aceitação pendentes, não SAFE integral. Smoke live adicional NOT RUN. https://lunaproject1.github.io/field-evaluation-app/
