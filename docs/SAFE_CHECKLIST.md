@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.5
+# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.6
 **Nova checklist do projeto, 23-11-2026.** Substitui a checklist antiga eliminada. Cada item deve ser marcado **PASS / FAIL / NOT RUN / N/A** com evidência e justificação. Uma release só é **SAFE** se os gates aplicáveis passarem; testes não realizados não podem ser declarados aprovados.
 
 ## A. Fonte e âmbito
@@ -38,6 +38,13 @@
 - [ ] Recordes pessoais e distância aos mínimos coerentes com o standard aplicável.
 - [ ] Peso apresentado de modo descritivo e com unidades; dados ausentes/excluídos identificados. IMC usa peso+altura da mesma avaliação (80kg/180cm=24.7), atualiza no preview, não usa idade e não é armazenado como campo derivado.
 - [ ] Tabelas e gráficos legíveis em ecrãs pequenos, sem overflow ou bloqueio da navegação.
+
+## E2. Planos de treino (quando aplicável)
+- [ ] Pessoa correta por identidade/ID, incluindo callsigns iguais; ligação à avaliação abre a data certa sem recriar registos ausentes.
+- [ ] Data/período válidos, um dia sem fim, vigência/futuro/histórico coerentes; plano não é treino realizado.
+- [ ] Rever cria nova versão e conserva original; arquivo reversível; notas comuns/avaliações intactas.
+- [ ] Texto/links escapados, só http(s); pesquisa/datas e lista de planos acessíveis; conteúdo offline e editor preservado durante sync.
+- [ ] Backup/import/sync entre dispositivos preservam conteúdo, IDs, metadados e revisões; erro de gravação mantém rascunho.
 
 ## F. Regressão e PWA
 - [ ] Physical: registo, pesquisa, edição, relatórios, exportações e navegação.
