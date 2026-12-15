@@ -232,3 +232,7 @@ Baseline e23872e30916a07aa7b2a3bdf4dd841412baea30 v38.72. Dois cenários Chromiu
 
 ### Publicação v38.73 confirmada — 15-12-2026
 PR19 merge179c71faae1169d89f65fb34eb7ce4aaa53f4f0d; implementação80f698e32ff6bc43edee45c1a4779c8615733ec7. Index/SW HTTP200 com SHA256 idêntico aos bytes testados. Dois cenários focados PASS;8/8 blobs confirmados; SOP2.9/SAFE2.7 read-back Linear confirmado. Sem novos bugs observados. Android físico/aceitação pendentes, não SAFE integral. Smoke live adicional NOT RUN. https://lunaproject1.github.io/field-evaluation-app/
+
+## v38.74 — TUG-88 — 15-12-2026
+Sidebar: Menu alterna esconder/mostrar em ecrã largo, botão Esconder barra no painel, preferência local fieldapp.ui.sidebarHidden; ecrã estreito mantém drawer acessível. Timers em dropdown nativo, contagem continua recolhida e atalho reabre. Best Score mostra nomes empatados da mesma seleção elegível já usada (todas sessões), atualizados pelo render após alterações/sync; textContent seguro. Sem alterações a scoring/dados/sync/relatórios/Shooting.
+Base fe8ab830239fd97c53460c623e55a358adba372a v38.73, menu confirmado pelo utilizador. Dois cenários focados em tests/space-timers-best-v38-74.cjs; QA_v38_74.md. Publicação de teste autorizada; Android físico/aceitação pendentes, não SAFE integral. Rollback38.73 sem migração (preferência nova é opcional). Nenhum novo bug observado nos cenários.
