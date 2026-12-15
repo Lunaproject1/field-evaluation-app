@@ -1,5 +1,5 @@
-# FIELD EVALUATION APP — SOP OFICIAL v2.9
-**Atualizado em 15-12-2026: planos de treino por identidade/data/avaliação (TUG-86).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
+# FIELD EVALUATION APP — SOP OFICIAL v3.0
+**Atualizado em 15-12-2026: imagens de planos offline/backup/sync (TUG-89).** Substitui os procedimentos antigos eliminados pelo proprietário. Governa o processo de desenvolvimento; não certifica retroativamente versões da aplicação.
 
 ## 1. Governação e fontes
 - **GitHub:** `Lunaproject1/field-evaluation-app`, código-fonte e documentação versionada. Branch `main` é a referência publicada; usar branch de trabalho e PR para alterações futuras sempre que possível.
@@ -51,7 +51,7 @@
 - Testar preparação com externos pendentes, reabertura por root/index/query, escrita/reload offline, atualização sobre SW anterior e reinício do browser com o mesmo perfil; não apagar localStorage, bases ou caches de outras apps.
 
 ## 3C. Planos de treino
-- Planos são notas estruturadas subtype training_plan com metadados reportData/schema1, incluídas no sync/backup existente de Notes. Preservar todos os metadados na normalização, importação e recuperação; não introduzir armazenamento separado ou anexos binários sem nova especificação.
+- Planos são notas estruturadas subtype training_plan com metadados reportData/schema1, incluídas no sync/backup existente de Notes. Preservar todos os metadados na normalização, importação e recuperação; Imagens de planos autorizadas em TUG-89: assets imutáveis por SHA256 em IndexedDB fieldapp.planImages.v1, referências reportData.images; binários nunca em localStorage/snapshots. JPEG/PNG/WebP até12MB/página, até8 páginas, otimização3200px JPEG0.90/0.82 até2MB. Manter revisão original e imagens associadas; remoção afeta apenas nova revisão, sem garbage collection automática. Backup Notes inclui imagens referidas; backups completos/sync incluem todos assets locais (incluindo os de snapshots). Import valida formato/hash/decode/referências antes de mudar notas. Sync usa key fieldapp.plan.images.v1 em chunks JSON28000chars, upload/read-back antes das notas e download/hash para cache antes de sucesso. Versões anteriores ignoram chunks e preservam refs mas exigem38.75 para visualizar imagens. Erros/quota mantêm rascunho e pending; nunca declarar sucesso sem todos os assets. Não apagar imagens históricas automaticamente.
 - Associar pessoa pela identidade existente do Progresso Individual ou ID Registry e avaliação pelo ID, guardando data/sessão de referência. Nunca associar automaticamente apenas por callsign. Apagar avaliação não apaga/recria o plano; manter referência legível.
 - Revise plan cria uma nova nota/ID com supersedesId, sem sobrescrever o original. Arquivar é reversível. Plano em vigor exige datas aplicáveis e não estar arquivado/superado; sem data final significa um dia. Estado planeado nunca prova execução do treino.
 - Conteúdo principal fica local/offline. Link original é complementar e online; aceitar apenas http/https sem credenciais. Escapar conteúdo ao renderizar. Planos não devem adquirir quick-edit/checklist genéricos que contornem o histórico de revisões.

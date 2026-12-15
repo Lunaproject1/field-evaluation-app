@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.7
+# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.8
 **Nova checklist do projeto, 23-11-2026.** Substitui a checklist antiga eliminada. Cada item deve ser marcado **PASS / FAIL / NOT RUN / N/A** com evidência e justificação. Uma release só é **SAFE** se os gates aplicáveis passarem; testes não realizados não podem ser declarados aprovados.
 
 ## A. Fonte e âmbito
@@ -45,6 +45,8 @@
 - [ ] Rever cria nova versão e conserva original; arquivo reversível; notas comuns/avaliações intactas.
 - [ ] Texto/links escapados, só http(s); pesquisa/datas e lista de planos acessíveis; conteúdo offline e editor preservado durante sync.
 - [ ] Backup/import/sync entre dispositivos preservam conteúdo, IDs, metadados e revisões; erro de gravação mantém rascunho.
+
+- [ ] Imagens: otimização sem perder dimensões legíveis, imagem-only, ampliar/download offline, revisão/remove preservam original, tipo inválido e quota mantêm draft; backup Notes/completo/sync inclui assets, import corrupto rejeitado antes das notas, chunk/read-back/retry/segundo dispositivo confirmados.
 
 ## F. Regressão e PWA
 - [ ] Physical: registo, pesquisa, edição, relatórios, exportações e navegação.
