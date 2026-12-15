@@ -232,3 +232,7 @@ PR18, mergeac78e72f3a505495b5038812f6a38ce3be45665e, implementaçãoc00b22f7a295
 ## v38.73 — TUG-87 — 15-12-2026
 Corrigida regra antiga max-width900 que escondia sidebar sem alternativa. Sidebar fixa quando largura efetiva >=740; botão Menu e painel deslizante abaixo, considerando zoom/rotação. Mesmos atalhos/handlers; barra superior de58px numa linha; fechar/Escape/exterior/foco/teclado e scroll restaurados. Timers, Progresso Individual/planos e Notes acessíveis offline. Sem alteração de dados, scoring, sync ou módulos.
 Baseline e23872e30916a07aa7b2a3bdf4dd841412baea30 v38.72. Dois cenários Chromium PASS (tests/sidebar-v38-73.cjs); QA_v38_73.md com checklist revista. Android físico/aceitação pendentes; TESTED, não SAFE integral. Publicação de teste autorizada. Rollback: baseline38.72 sem migração, mas perde correção de navegação. Bug confirmado corrigido; nenhum novo bug observado nos cenários.
+
+
+### Publicação v38.73 confirmada — 15-12-2026
+PR19 merge179c71faae1169d89f65fb34eb7ce4aaa53f4f0d; implementação80f698e32ff6bc43edee45c1a4779c8615733ec7. Index/SW HTTP200 com SHA256 idêntico aos bytes testados. Dois cenários focados PASS;8/8 blobs confirmados; SOP2.9/SAFE2.7 read-back Linear confirmado. Sem novos bugs observados. Android físico/aceitação pendentes, não SAFE integral. Smoke live adicional NOT RUN. https://lunaproject1.github.io/field-evaluation-app/
