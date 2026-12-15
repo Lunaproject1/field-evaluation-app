@@ -1,4 +1,4 @@
-# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.6
+# FIELD EVALUATION APP — SAFE CHECKLIST OFICIAL v2.7
 **Nova checklist do projeto, 23-11-2026.** Substitui a checklist antiga eliminada. Cada item deve ser marcado **PASS / FAIL / NOT RUN / N/A** com evidência e justificação. Uma release só é **SAFE** se os gates aplicáveis passarem; testes não realizados não podem ser declarados aprovados.
 
 ## A. Fonte e âmbito
@@ -53,6 +53,8 @@
 - [ ] Atualização da PWA não serve HTML/JS antigo devido a cache incoerente.
 - [ ] Testar Android/PWA e desktop; anotar browser, versão e dispositivo.
 - [ ] Sem regressões de acessibilidade básica (teclado, foco, labels, contraste, scroll).
+
+- [ ] Navegação lateral ou botão Menu acessível em tablet/ecrã estreito/zoom/rotação; atalhos timers, Progresso Individual/planos e Notes operacionais offline; teclado/foco e conteúdo desbloqueados após fechar.
 
 ## G. Entrega e aceitação
 - [ ] Evidências dos testes e lacunas registadas no Linear.
